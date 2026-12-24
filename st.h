@@ -47,6 +47,7 @@ enum glyph_attribute {
 	ATTR_LIGA           = 1 << 15,
 	ATTR_SIXEL          = 1 << 16,
 	ATTR_BOLD_FAINT = ATTR_BOLD | ATTR_FAINT,
+	ATTR_FTCS_PROMPT    = 1 << 18,  /* OSC 133 ; A ST */
 };
 
 typedef struct _ImageList {
@@ -188,8 +189,15 @@ typedef struct {
 	Draw draw;
 	Visual *vis;
 	XSetWindowAttributes attrs;
+	/* Here, we use the term *pointer* to differentiate the cursor
+	 * one sees when hovering the mouse over the terminal from, e.g.,
+	 * a green rectangle where text would be entered. */
+	Cursor vpointer, bpointer; /* visible and hidden pointers */
+	int pointerisvisible;
+	Cursor upointer;
 	int scr;
 	int isfixed; /* is fixed geometry? */
+	int depth; /* bit depth */
 	int l, t; /* left and top offset */
 	int gm; /* geometry mask */
 } XWindow;
@@ -316,6 +324,8 @@ extern unsigned int defaultcs;
 extern int extpipeactive;
 
 extern const int boxdraw, boxdraw_bold, boxdraw_braille;
+extern float alpha;
+extern float alphaUnfocused;
 
 extern DC dc;
 extern XWindow xw;

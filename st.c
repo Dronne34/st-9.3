@@ -1082,6 +1082,7 @@ tswapscreen(void)
 void
 tscrolldown(int orig, int n)
 {
+	restoremousecursor();
 
 	int i;
 	Line temp;
@@ -1118,6 +1119,7 @@ tscrolldown(int orig, int n)
 void
 tscrollup(int orig, int n, int copyhist)
 {
+	restoremousecursor();
 
 	int i;
 	Line temp;
@@ -2203,6 +2205,23 @@ strhandle(void)
 				tfulldirt();
 			}
 			return;
+		case 133:
+			if (narg < 2)
+				break;
+			switch (*strescseq.args[1]) {
+			case 'A':
+				term.c.attr.mode |= ATTR_FTCS_PROMPT;
+				break;
+			/* We don't handle these arguments yet */
+			case 'B':
+			case 'C':
+			case 'D':
+				break;
+			default:
+				fprintf(stderr, "erresc: unknown OSC 133 argument: %c\n", *strescseq.args[1]);
+				break;
+			}
+			return;
 		}
 		break;
 	case 'k': /* old title set compatibility */
@@ -2899,6 +2918,7 @@ check_control_code:
 	}
 
 	tsetchar(u, &term.c.attr, term.c.x, term.c.y);
+	term.c.attr.mode &= ~ATTR_FTCS_PROMPT;
 	term.lastc = u;
 
 	if (width == 2) {

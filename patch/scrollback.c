@@ -17,6 +17,8 @@ kscrolldown(const Arg* a)
 
 	scroll_images(-1*n);
 
+	if (n > 0)
+		restoremousecursor();
 }
 
 void
@@ -40,4 +42,6 @@ kscrollup(const Arg* a)
 
 	scroll_images(n);
 
+	if (n > 0)
+		restoremousecursor();
 }
